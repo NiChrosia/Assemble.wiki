@@ -4,7 +4,7 @@ The core logic for creating recipes is done via `Assembly<C>`, a replacement for
 
 The unique part about assemblies is that most of the crafting element is done for you, using input & output `AssemblySlot`s. The input, as you would expect, consumes objects, and the output produces. They also have match functions to determine whether the assembly is valid for the given `container`.
 
-## Assembly Example
+## Assemblies
 
 For this example, I'll be using the `ItemMergingAssembly`, which exists in the library code as well. The code for it is as listed:
 
@@ -37,7 +37,7 @@ The `slots` parameter is optional but is used to designate the slots of the give
 
 Overall, those arguments form the assembly that can merge items.
 
-### Types
+## Types
 
 However, a type is needed for identification & serialization, allowing for writing JSON assemblies.
 
