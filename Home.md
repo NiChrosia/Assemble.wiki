@@ -1,5 +1,5 @@
 ## Table of contents
 
  - [Declaring Assemblies](./Declaring-Assemblies)
- -  - [Assemblies](./Declaring-Assemblies/Assemblies)
- -  - [Types](./Declaring-Assemblies/Types)
+ -  - [Assemblies](./Declaring-Assemblies#assemblies)
+ -  - [Types](./Declaring-Assemblies#types)
