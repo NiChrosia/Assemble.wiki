@@ -7,15 +7,14 @@ First, you need a block entity, but if you're using this library, you probably a
 Actually using the assembly is pretty simple, and only involves a few lines of code:
 
 ```kt
-open class ModBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity([type], pos, state) {
-  val inventory = [inventory] // can also be this, depending on whether you prefer to separate it
+open class ModBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity([type], pos, state), Inventory by [inventory] {
   val assemblyType = [assemblyType]
 
   fun tick(world: World, pos: BlockPos, state: BlockState) {
     val assembly = Assemble.matching(assemblyType).first()
 
-    if (assembly.matches(inventory)) {
-      assembly.craft(inventory)
+    if (assembly.matches(this)) {
+      assembly.craft(this)
     }
   }
 }
@@ -24,13 +23,12 @@ open class ModBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity([type]
 And that's it for normal assemblies, whereas gradual assemblies are even simpler, due to the handling being contained with `GradualAssembly<C>.tick`.
 
 ```kt
-open class ModBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity([type], pos, state) {
-  val inventory = [inventory] // can also be this, depending on whether you prefer to separate it
+open class ModBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity([type], pos, state), Inventory by [inventory] {
   val assemblyType = [assemblyType]
 
   fun tick(world: World, pos: BlockPos, state: BlockState) {
     val assembly = Assemble.matching(assemblyType).first()
-    assembly.tick(inventory)
+    assembly.tick(this)
   }
 }
 ```
