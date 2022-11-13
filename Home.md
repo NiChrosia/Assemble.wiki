@@ -1,6 +1,8 @@
 ### Notice
 this is all a theoretical description of a simplified system, sorry for the lack of documentation
 
+## Overview
+
 The assembly system can be described using three core concepts: the recipe, the adapter, and the inventory. The recipe interacts with the inventory through the adapter, allowing it to use any kind of inventory.
 
 ## Recipes
